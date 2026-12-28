@@ -5,6 +5,19 @@
 
   document.getElementById('year').textContent = String(new Date().getFullYear());
 
+  var copyButton = document.getElementById('copy-email');
+  if (navigator.clipboard) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', function () {
+      navigator.clipboard.writeText(EMAIL)
+        .then(function () { copyButton.textContent = 'Copied'; })
+        .catch(function () { copyButton.textContent = 'Copy failed'; })
+        .finally(function () {
+          setTimeout(function () { copyButton.textContent = 'Copy'; }, 2000);
+        });
+    });
+  }
+
   var form = document.getElementById('contact-form');
   var button = document.getElementById('form-submit');
   var statusLine = document.getElementById('form-status');

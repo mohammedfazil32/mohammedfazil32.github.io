@@ -51,6 +51,15 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip-link:focus { top: 12px; z-index: 1; }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Header */
 
 .top { background: var(--teal); color: #fff; }
@@ -163,6 +172,19 @@ section > .row:last-child, .skills > .row:last-child { border-bottom: 0; }
 }
 address { margin-top: 18px; font-style: normal; line-height: 1.9; overflow-wrap: anywhere; }
 
+.copy {
+  margin-left: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--field);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--teal-link);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--teal-link); }
+
 form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
 .wide { grid-column: 1 / -1; }
 label { display: block; margin-bottom: 6px; font-weight: 500; }
@@ -220,7 +242,7 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; }
   body { font-size: 11pt; }
   .top { background: none; color: #000; }
   .top a, .role { color: #000; }
-  .nav, .skip-link, .button, form, .foot { display: none; }
+  .nav, .skip-link, .button, .copy, form, .foot { display: none; }
   .intro { padding-block: 0; }
   section { padding-top: 24pt; }
   .row, .project { break-inside: avoid; }
